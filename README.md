@@ -1,53 +1,19 @@
-# Hi, I'm Zixin Jia 👋
+<a href="https://zixinzenith.github.io/zixinzenith/"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/home-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/home.svg" alt="Zixin Jia — Machine learning systems and computer architecture."></picture></a>
 
-**Physics at Peking University · hardware, systems and sensor fusion · project lead of [Swift IARS](https://github.com/zixinzenith/swift-iars) (2024 startup project)**
+<a href="https://zixinzenith.github.io/zixinzenith/#kv"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/kv-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/kv.svg" alt="Replaying the KV cache — A parent pointer and a block count preserve shared prefixes. We checked replay across six traces with 1,113,046 requests."></picture></a>
 
-I like problems where the physics and the code have to agree — inertial navigation, GPU kernels, computer architecture, and the messy real-time systems that sit in between. I'm currently applying for CS/ECE master's programs.
+<a href="https://zixinzenith.github.io/zixinzenith/#nccl"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/nccl-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/nccl.svg" alt="Tracing a gradient — Eight GB300 GPUs agreed on all-reduce sizes. Could we trace a single gradient back to the operation that wrote it?"></picture></a>
 
----
+<a href="https://zixinzenith.github.io/zixinzenith/#vision"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/vision-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/vision.svg" alt="Agreeing on a wrong point — Two camera views can pick the same wrong 3D point. We tested how much of that agreement comes from sharing a feature gallery."></picture></a>
 
-## Featured project — Swift IARS
+<a href="https://zixinzenith.github.io/zixinzenith/#ipg"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/ipg-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/ipg.svg" alt="Isothermal policy gradients — Can a language model learn a new task and still explore different answers to earlier ones? We project the gradient layer by layer."></picture></a>
 
-**[Swift IARS — Integrated Augmented Reality System](https://github.com/zixinzenith/swift-iars)**
+<a href="https://zixinzenith.github.io/zixinzenith/#gpu"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/gpu-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/gpu.svg" alt="Faster B300 decoding — CUDA Graphs cut batch-one latency from 43.9 to 10.9 µs in my MiniMax M3 benchmark. Tuning the Triton kernel saved under 2%."></picture></a>
 
-A helmet-clip AR head-up display that replaces the four-to-five separate instruments skydivers, wingsuit pilots and firefighters strap to themselves with one fused, stabilised display. A 2024 startup project — I led it and did the embedded/algorithm work, with a teammate on industrial design; the prototype flew 30+ test flights and its basic functions worked. The algorithm core is open-sourced now: an implementation of the 2024 design written in 2026 with AI coding assistance and validated in simulation, which the repo states explicitly.
+<a href="https://zixinzenith.github.io/zixinzenith/#flight"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/flight-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/flight.svg" alt="A display for freefall — I led sensor fusion for a helmet-mounted AR display. Our team tested the prototype on more than 30 skydives."></picture></a>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/zixinzenith/swift-iars/main/docs/assets/hero_freefall_hud.jpg" width="85%" alt="Swift IARS HUD during freefall" />
-</p>
+<a href="https://zixinzenith.github.io/zixinzenith/#zhulu"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/zhulu-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/zhulu.svg" alt="Building Zhulu AI — I founded ZhuXinYue Technology and built a tool that turns emerging trends into marketing content for e-commerce teams."></picture></a>
 
-Four algorithms are designed to keep the display readable at 50 m/s:
+<a href="https://zixinzenith.github.io/zixinzenith/#about"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/about-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/about.svg" alt="Hebrew, physics and CS — I study Hebrew and minor in physics at Peking University. In 2026, I completed the Computer Science Bridge Program at NYU Tandon."></picture></a>
 
-| | Block | What it does |
-|---|---|---|
-| I | [Redundancy design & fault-tolerant fusion](https://github.com/zixinzenith/swift-iars/blob/main/iars/redundancy/fusion.py) | four altitude sources, consensus voting, fault isolation, bias tracking |
-| II | [Head-motion stabilisation](https://github.com/zixinzenith/swift-iars/blob/main/iars/stabilization/head_motion.py) | separates voluntary head turns from airflow buffeting (−26 dB) |
-| III | [Binocular display alignment](https://github.com/zixinzenith/swift-iars/blob/main/iars/stereo/alignment.py) | recovers and corrects per-eye waveguide misalignment |
-| IV | [Multi-sensor SLAM / INS fusion](https://github.com/zixinzenith/swift-iars/blob/main/iars/slam/eskf.py) | 15-state error-state Kalman filter over IMU + baro + GNSS + stereo vision |
-
-`Python` · `error-state Kalman filter` · `sensor fusion` · `real-time embedded` · `MIT licensed`
-
----
-
-## GPU kernels, compilers and systems
-
-| Repository | Focus |
-|---|---|
-| [triton-lab](https://github.com/zixinzenith/triton-lab) | Triton kernels — blocked matmul (~80% of tensor roofline), fused epilogues, softmax, layernorm, GQA attention — with benchmarks and profiling notes |
-| [cuda-lab](https://github.com/zixinzenith/cuda-lab) | stand-alone CUDA exercises: tiled matmul, coalesced transpose, shared-memory reductions, streams, cuBLAS |
-| [llvm-lab](https://github.com/zixinzenith/llvm-lab) | notes and experiments while learning LLVM IR and `clang -emit-llvm` |
-| [QuantKernelBench](https://github.com/zixinzenith/QuantKernelBench) | a benchmark of 40 quantized GPU operators (INT4 packing, dequant-GEMV, GEMM, KV-cache, fused ops) with bit-exact / error-bound oracles and an agent loop for studying LLM kernel generation |
-| [AI-infra-training-camp](https://github.com/zixinzenith/AI-infra-training-camp) | AI-infrastructure coursework and decode-path experiments |
-
----
-
-## Toolbox
-
-`Python` `C/C++` `CUDA` `Triton` `LLVM` `NumPy` `Git` · embedded firmware, IMU/GNSS sensor stacks, Kalman filtering, computer architecture
-
----
-
-## Links
-
-- 📌 Featured work: [Swift IARS algorithm core](https://github.com/zixinzenith/swift-iars)
-- ✉️ zixinzenith@gmail.com
+<p align="center"><a href="https://zixinzenith.github.io/zixinzenith/#research">Papers</a> · <a href="https://zixinzenith.github.io/zixinzenith/#work">Engineering</a> · <a href="https://zixinzenith.github.io/zixinzenith/#about">Education</a> · <a href="https://github.com/zixinzenith?tab=repositories">Repositories</a> · <a href="mailto:zixinzenith@gmail.com">Email</a></p>
