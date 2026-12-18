@@ -42,22 +42,24 @@ In a single-seed run on Qwen2.5-1.5B, final mean Pass@1 rose from **49.84% to 59
 
 <a href="https://zixinzenith.github.io/zixinzenith/#gpu"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/gpu-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/gpu.svg" alt="Faster B300 decoding — CUDA Graphs cut batch-one latency from 43.9 to 10.9 µs in my MiniMax M3 benchmark. Tuning the Triton kernel saved under 2%."></picture></a>
 
-**MiniMax M3 · NVIDIA B300 · FP8 decode**
+**MiniMax M3 decoding on the NVIDIA B300 · FP8**
 
-| Batch | Eager median | CUDA Graphs | Speedup |
+| Batch size | Eager (µs) | Graph (µs) | Speedup |
 |---:|---:|---:|---:|
-| 1 | 43.86 µs | 10.88 µs | 4.03× |
-| 4 | 42.93 µs | 12.98 µs | 3.31× |
-| 8 | 43.90 µs | 18.24 µs | 2.41× |
-| 16 | 48.62 µs | 27.23 µs | 1.79× |
+| 1 | 43.86 | 10.88 | 4.03× |
+| 4 | 42.93 | 12.98 | 3.31× |
+| 8 | 43.90 | 18.24 | 2.41× |
+| 16 | 48.62 | 27.23 | 1.79× |
 
-[Experiment report](https://github.com/zixinzenith/AI-infra-training-camp/blob/main/MiniMax%20M3%20MSA%20decode%20small-batch/MiniMax%20M3%20small-batch%20decode%20experiment%20report.pdf) &nbsp; · &nbsp; [Slides](https://github.com/zixinzenith/AI-infra-training-camp/blob/main/MiniMax%20M3%20MSA%20decode%20small-batch/MiniMax%20report%20PPT.pdf) &nbsp; · &nbsp; [Compare batches](https://zixinzenith.github.io/zixinzenith/#gpu)
+The table shows median latency over 200 runs per configuration after 50 warm-up iterations. At a batch size of 1, CUDA Graphs saved 32.98 µs per call. At 16, the savings fell to 21.39 µs.
+
+[Compare batch sizes](https://zixinzenith.github.io/zixinzenith/#gpu) &nbsp; · &nbsp; [Benchmark data (CSV)](https://zixinzenith.github.io/zixinzenith/data/baseline-full-fp8.csv)
 
 <a href="https://zixinzenith.github.io/zixinzenith/#quant"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/quant-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/quant.svg" alt="QuantKernelBench — I built a 40-task benchmark for quantized kernels. The verifier caught all 570 test cases generated from 28 faulty variants."></picture></a>
 
 **Two related questions**
 
-- [QuantKernelBench](https://github.com/zixinzenith/QuantKernelBench) checks bit packing, rounding and scale layout before timing a kernel. [Fault catalogue](https://github.com/zixinzenith/QuantKernelBench/tree/main/mutants)
+- [QuantKernelBench](https://github.com/zixinzenith/QuantKernelBench) checks bit packing, rounding and scale layout before timing a kernel. [Fault catalog](https://github.com/zixinzenith/QuantKernelBench/tree/main/mutants)
 - [ARGUS and VULCAN](https://github.com/zixinzenith/agentic-kernel-studies) pair correctness checks with a policy for spending the next unit of GPU time. The allocation study uses a simulated GPU.
 
 <a href="https://zixinzenith.github.io/zixinzenith/#logic"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/logic-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/logic.svg" alt="Four runs per circuit — Can area and delay feedback guide the next synthesis run? Across 12 held-out design groups, neither comparison showed a clear gain."></picture></a>
@@ -71,7 +73,7 @@ In a single-seed run on Qwen2.5-1.5B, final mean Pass@1 rose from **49.84% to 59
 
 <a href="https://zixinzenith.github.io/zixinzenith/#labs"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/labs-sm.svg"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/labs.svg" alt="Inside a memory tile — On my RTX 3060 Laptop GPU, a tiled transpose moved 216 GB/s against 60 GB/s for the naive version. The change was in the access pattern."></picture></a>
 
-[Triton kernels](https://github.com/zixinzenith/triton-lab) &nbsp; · &nbsp; [CUDA exercises](https://github.com/zixinzenith/cuda-lab) &nbsp; · &nbsp; [LLVM notes](https://github.com/zixinzenith/llvm-lab) &nbsp; · &nbsp; [AI infrastructure](https://github.com/zixinzenith/AI-infra-training-camp)
+[Triton kernels](https://github.com/zixinzenith/triton-lab) &nbsp; · &nbsp; [CUDA exercises](https://github.com/zixinzenith/cuda-lab) &nbsp; · &nbsp; [LLVM notes](https://github.com/zixinzenith/llvm-lab)
 
 ## Prototypes & startups
 
@@ -86,7 +88,7 @@ I led the embedded and algorithm work. The 2026 reconstruction combines redundan
 <a href="https://zixinzenith.github.io/zixinzenith/#zhulu"><picture><source media="(max-width: 760px)" srcset="https://zixinzenith.github.io/zixinzenith/zhulu-sm.svg?v=2"><img width="100%" src="https://zixinzenith.github.io/zixinzenith/zhulu.svg?v=2" alt="Building Zhulu AI — I founded ZhuXinYue Technology and built a tool that turns emerging trends into marketing content for e-commerce teams."></picture></a>
 
 **Founder & CEO · May 2025 – May 2026**<br>
-I built a workflow that turns a product photo and customer reviews into campaign ideas, model shots and short videos. [Source](https://github.com/zixinzenith/zhulu-ai) · [Scheduler](https://github.com/zixinzenith/zhulu-ai/tree/main/zhulu/scheduler) · [Benchmarks](https://github.com/zixinzenith/zhulu-ai/blob/main/docs/benchmark.md)
+I built a workflow that turns a product photo and customer reviews into campaign ideas, model shots and short videos. [Source code](https://github.com/zixinzenith/zhulu-ai/tree/main/zhulu) · [Scheduler](https://github.com/zixinzenith/zhulu-ai/tree/main/zhulu/scheduler) · [Benchmarks](https://github.com/zixinzenith/zhulu-ai/blob/main/docs/benchmark.md)
 
 ## Background
 
@@ -95,4 +97,4 @@ I built a workflow that turns a product photo and customer reviews into campaign
 **Peking University** · B.A. in Hebrew, minor in Physics · 2023–2027 (expected)<br>
 **NYU Tandon** · Computer Science Bridge · 2026 · 96.25%
 
-[Full portfolio](https://zixinzenith.github.io/zixinzenith/) &nbsp; · &nbsp; [Public CV](https://zixinzenith.github.io/zixinzenith/Zixin-Jia-CV.pdf) &nbsp; · &nbsp; [Repositories](https://github.com/zixinzenith?tab=repositories) &nbsp; · &nbsp; [zixinzenith@gmail.com](mailto:zixinzenith@gmail.com)
+[Full portfolio](https://zixinzenith.github.io/zixinzenith/) &nbsp; · &nbsp; [Download CV](https://zixinzenith.github.io/zixinzenith/Zixin-Jia-CV.pdf) &nbsp; · &nbsp; [Repositories](https://github.com/zixinzenith?tab=repositories) &nbsp; · &nbsp; [zixinzenith@gmail.com](mailto:zixinzenith@gmail.com)
